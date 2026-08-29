@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제미나이 노트북 동영상 스타일 고르기</title>
+<meta name="description" content="Gemini Notebook 동영상 제작에 사용할 20가지 맞춤 시각 스타일과 AI 호스트 프롬프트를 고르고 복사하는 앱입니다.">
+<meta name="theme-color" content="#E7E9EC">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="제미나이 노트북 동영상 스타일 고르기">
+<meta property="og:description" content="20가지 동영상 스타일을 살펴보고 맞춤 프롬프트를 바로 복사하세요.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#E7E9EC; --surface:#FFFFFF; --ink:#16191E; --muted:#6E757E;
+  --line:#D2D6DB; --btn:#1E2530; --ok:#1E7A4B;
+  --r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Segoe UI',sans-serif;
+  line-height:1.55; padding:20px 16px 80px;
+}
+.wrap{max-width:980px;margin:0 auto}
+
+/* ---------- header ---------- */
+header{margin-bottom:26px}
+h1{font-size:clamp(21px,4.6vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.sub{color:var(--muted);font-size:14px;margin-top:7px}
+
+/* ---------- popup map ---------- */
+.map{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;margin:20px 0 30px;
+}
+.map h2{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{
+  font-size:12px;border:1px solid var(--line);border-radius:999px;
+  padding:5px 10px;background:#F6F7F8;white-space:nowrap
+}
+.chip b{font-weight:700}
+.field{
+  border:1.5px dashed #B9BEC5;border-radius:8px;padding:11px 12px;
+  display:flex;gap:10px;align-items:flex-start;margin-top:8px;background:#FAFBFC
+}
+.num{
+  flex:none;width:21px;height:21px;border-radius:50%;background:var(--btn);color:#fff;
+  font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:1px
+}
+.field .t{font-size:13px}
+.field .t b{display:block;font-weight:700;margin-bottom:1px}
+.field .t span{color:var(--muted);font-size:12px}
+
+/* ---------- grid ---------- */
+.gridhead{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.gridhead span{font-weight:400;color:var(--muted);font-size:12.5px;display:block;margin-top:1px}
+.gh2{margin-top:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(20,25,35,.10)}
+.card:focus-visible{outline:2.5px solid var(--btn);outline-offset:2px}
+.card .meta{padding:9px 11px 11px}
+.card .nm{font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+.card .uc{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+
+/* ---------- 16:9 miniatures (the signature) ---------- */
+.pv{aspect-ratio:16/9;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.pv i{position:absolute;display:block}
+
+/* 01 bento */
+.p1{background:#F7F6F3}
+.p1 .a{left:8%;top:14%;width:38%;height:52%;background:#fff;border:1px solid #E5E3DE;border-radius:6px}
+.p1 .b{left:50%;top:14%;width:42%;height:24%;background:#fff;border:1px solid #E5E3DE;border-radius:6px}
+.p1 .c{left:50%;top:42%;width:42%;height:24%;background:#fff;border:1px solid #E5E3DE;border-radius:6px}
+.p1 .d{left:8%;top:72%;width:20%;height:9%;background:#2563EB;border-radius:2px}
+/* 02 tech dark */
+.p2{background:#0B1120}
+.p2 .a{inset:0;background:repeating-linear-gradient(90deg,#1E293B 0 1px,transparent 1px 14px),repeating-linear-gradient(0deg,#1E293B 0 1px,transparent 1px 14px);opacity:.7}
+.p2 .b{left:9%;top:20%;width:46%;height:8%;background:#F8FAFC;border-radius:1px}
+.p2 .c{left:9%;top:36%;width:30%;height:5%;background:#94A3B8;border-radius:1px}
+.p2 .d{left:9%;bottom:20%;width:80%;height:22%;border:1px solid #1E293B;background:#0F172A}
+.p2 .e{left:12%;bottom:26%;width:44%;height:2px;background:#22D3EE}
+/* 03 industrial */
+.p3{background:#F0F0EE}
+.p3 .a{left:0;top:0;width:100%;height:9%;background:#2C2C2C}
+.p3 .b{left:8%;top:24%;width:40%;height:46%;border:1.5px solid #8A8F98;background:repeating-linear-gradient(45deg,transparent 0 5px,#DDDEE0 5px 6px)}
+.p3 .c{left:56%;top:26%;width:36%;height:6%;background:#2C2C2C}
+.p3 .d{left:56%;top:38%;width:26%;height:4%;background:#8A8F98}
+.p3 .e{left:56%;top:50%;width:18%;height:9%;background:#FF6B1A}
+/* 04 swiss */
+.p4{background:#fff}
+.p4 .a{left:9%;top:16%;width:62%;height:15%;background:#111}
+.p4 .b{left:9%;top:37%;width:44%;height:7%;background:#111}
+.p4 .c{left:9%;top:56%;width:30%;height:3%;background:#111;opacity:.55}
+.p4 .d{left:9%;top:64%;width:36%;height:3%;background:#111;opacity:.55}
+.p4 .e{right:9%;bottom:14%;width:11%;height:19%;background:#E3000F}
+/* 05 bold */
+.p5{background:#FFEE00}
+.p5 .a{left:-4%;top:12%;width:88%;height:30%;background:#111}
+.p5 .b{left:-4%;top:48%;width:62%;height:30%;background:#FF3B00}
+/* 06 glass */
+.p6{background:linear-gradient(135deg,#0F172A,#1E1B4B 60%,#312E81)}
+.p6 .a{left:13%;top:20%;width:56%;height:44%;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);border-radius:9px}
+.p6 .b{left:36%;top:38%;width:52%;height:40%;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:9px}
+.p6 .c{left:19%;top:30%;width:26%;height:4%;background:#67E8F9;border-radius:2px}
+/* 07 cinematic */
+.p7{background:linear-gradient(180deg,#6E5136,#3A2A1E 55%,#161009)}
+.p7 .a{left:0;top:0;width:100%;height:11%;background:#000}
+.p7 .b{left:0;bottom:0;width:100%;height:11%;background:#000}
+.p7 .c{left:52%;top:56%;width:38%;height:5%;background:rgba(255,255,255,.92);border-radius:1px}
+.p7 .d{left:16%;top:30%;width:26%;height:26%;background:rgba(255,220,170,.22);border-radius:50%;filter:blur(6px)}
+/* 08 data */
+.p8{background:#fff}
+.p8 .a{left:8%;top:16%;width:34%;height:24%;background:#D4351C}
+.p8 .b{left:46%;top:22%;width:26%;height:5%;background:#16202C}
+.p8 .c{left:8%;bottom:16%;width:12%;height:26%;background:#C9CDD2}
+.p8 .d{left:24%;bottom:16%;width:12%;height:38%;background:#D4351C}
+.p8 .e{left:40%;bottom:16%;width:12%;height:20%;background:#C9CDD2}
+.p8 .f{left:56%;bottom:16%;width:12%;height:29%;background:#C9CDD2}
+/* 09 neo brutal */
+.p9{background:#FFFDF5}
+.p9 .a{left:7%;top:14%;width:46%;height:34%;background:#FF4D00;border:2.5px solid #000;box-shadow:5px 5px 0 #000;transform:rotate(-3deg)}
+.p9 .b{left:42%;top:44%;width:48%;height:34%;background:#2D6BFF;border:2.5px solid #000;box-shadow:5px 5px 0 #000;transform:rotate(2deg)}
+.p9 .c{left:10%;bottom:11%;width:22%;height:15%;background:#FFD400;border:2.5px solid #000}
+/* 10 zine */
+.p10{background:#F2EDE4}
+.p10 .a{inset:0;background:radial-gradient(circle at 30% 40%,rgba(0,0,0,.05) 0 1px,transparent 1px) 0 0/7px 7px}
+.p10 .b{left:9%;top:17%;width:40%;height:38%;background:#CFC6B8;transform:rotate(-4deg);border:2px solid #fff}
+.p10 .c{left:44%;top:32%;width:46%;height:11%;background:#fff;transform:rotate(1.5deg)}
+.p10 .d{left:47%;top:50%;width:26%;height:4%;background:#1C1A17;transform:rotate(1.5deg)}
+.p10 .e{left:16%;bottom:12%;width:17%;height:8%;background:#C2542F;transform:rotate(-6deg)}
+
+/* 11 light & shadow */
+.p11{background:linear-gradient(100deg,#EFE7DC,#E3D8C8)}
+.p11 .a{left:0;top:0;width:100%;height:100%;background:repeating-linear-gradient(105deg,rgba(42,36,29,.55) 0 9px,transparent 9px 26px);opacity:.85}
+.p11 .b{left:60%;top:18%;width:14%;height:58%;background:#8A7864;opacity:.5}
+.p11 .c{left:57%;top:16%;width:5%;height:62%;background:#2A241D;opacity:.35}
+.p11 .d{left:10%;bottom:16%;width:20%;height:4%;background:#2A241D;opacity:.75}
+/* 12 ink wash */
+.p12{background:#F4F1EA}
+.p12 .a{left:16%;top:22%;width:52%;height:9%;background:#1A1A1A;border-radius:60% 40% 55% 45%;transform:rotate(-9deg);filter:blur(.4px)}
+.p12 .b{left:26%;top:42%;width:30%;height:5%;background:#6E6A63;border-radius:50%;transform:rotate(5deg)}
+.p12 .c{left:22%;top:56%;width:12%;height:16%;background:#1A1A1A;border-radius:50% 50% 45% 55%;opacity:.85}
+.p12 .d{right:12%;bottom:16%;width:9%;height:15%;background:#B3352B}
+/* 13 documentary mono */
+.p13{background:linear-gradient(160deg,#F2F2F2,#8E8E8E 45%,#111)}
+.p13 .a{left:14%;top:14%;width:34%;height:56%;background:#1B1B1B;border-radius:46% 46% 40% 40%;opacity:.9}
+.p13 .b{left:52%;top:26%;width:26%;height:44%;background:#EDEDED;opacity:.55;border-radius:40%}
+.p13 .c{inset:0;background:radial-gradient(circle at 50% 45%,transparent 40%,rgba(0,0,0,.55))}
+.p13 .d{left:9%;bottom:9%;width:36%;height:3%;background:#fff;opacity:.9}
+/* 14 watercolor */
+.p14{background:#FBF8F3}
+.p14 .a{left:10%;top:16%;width:44%;height:52%;background:#C9D8E4;border-radius:52% 48% 44% 56%;filter:blur(7px);opacity:.92}
+.p14 .b{left:40%;top:30%;width:40%;height:46%;background:#E8C9C2;border-radius:46% 54% 58% 42%;filter:blur(7px);opacity:.85}
+.p14 .c{left:26%;top:52%;width:26%;height:30%;background:#D6DFC8;border-radius:50%;filter:blur(6px);opacity:.8}
+.p14 .d{left:13%;bottom:12%;width:14%;height:4%;background:#3A3733;opacity:.75}
+/* 15 film grain */
+.p15{background:linear-gradient(150deg,#E8DCC6,#C8A97E 55%,#7A6A55)}
+.p15 .a{inset:0;background:repeating-linear-gradient(0deg,rgba(59,50,42,.10) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 3px)}
+.p15 .b{left:0;top:0;width:26%;height:100%;background:linear-gradient(90deg,rgba(255,200,120,.85),transparent)}
+.p15 .c{inset:0;background:radial-gradient(circle at 50% 50%,transparent 45%,rgba(59,50,42,.5))}
+.p15 .d{right:7%;bottom:9%;width:24%;height:5%;background:#E0603A;opacity:.85}
+/* 16 silhouette */
+.p16{background:linear-gradient(180deg,#2C2F4A,#8E5A6B 40%,#E07A4E 72%,#F2B872)}
+.p16 .a{left:24%;top:52%;width:16%;height:16%;background:#F2B872;border-radius:50%;filter:blur(2px)}
+.p16 .b{left:0;bottom:0;width:100%;height:22%;background:#000;border-radius:44% 56% 0 0/60% 40% 0 0}
+.p16 .c{left:46%;bottom:20%;width:3.5%;height:20%;background:#000;border-radius:2px}
+.p16 .d{left:44.5%;bottom:37%;width:6.5%;height:7%;background:#000;border-radius:50%}
+/* 17 risograph */
+.p17{background:#F3EFE2}
+.p17 .a{left:12%;top:16%;width:46%;height:52%;background:#FF4A7D;border-radius:50%;mix-blend-mode:multiply;opacity:.9}
+.p17 .b{left:34%;top:26%;width:46%;height:52%;background:#1E3FBF;border-radius:50%;mix-blend-mode:multiply;opacity:.85}
+.p17 .c{inset:0;background:radial-gradient(circle,rgba(0,0,0,.18) 0 1px,transparent 1px) 0 0/4px 4px}
+.p17 .d{left:14%;bottom:11%;width:30%;height:6%;background:#1E3FBF}
+/* 18 line drawing */
+.p18{background:#fff}
+.p18 .a{left:26%;top:18%;width:44%;height:56%;border:2px solid #1B1B1B;border-radius:50% 50% 45% 55%;border-right-color:transparent}
+.p18 .b{left:38%;top:38%;width:22%;height:30%;border:2px solid #1B1B1B;border-radius:50%;border-top-color:transparent}
+.p18 .c{left:12%;bottom:14%;width:11%;height:5%;background:#E0603A}
+/* 19 macro texture */
+.p19{background:radial-gradient(circle at 34% 40%,#C89A6A,#8A6440 45%,#40301F)}
+.p19 .a{inset:0;background:repeating-radial-gradient(circle at 34% 40%,rgba(255,255,255,.16) 0 2px,transparent 2px 9px)}
+.p19 .b{left:56%;top:12%;width:52%;height:80%;background:radial-gradient(circle at 30% 40%,rgba(255,255,255,.35),transparent 60%);filter:blur(5px)}
+.p19 .c{left:9%;bottom:11%;width:18%;height:4%;background:#F4E7D6;opacity:.9}
+/* 20 surreal montage */
+.p20{background:#E4DCCB}
+.p20 .a{left:52%;top:12%;width:30%;height:52%;background:#B9AC94;border-radius:50%;opacity:.9}
+.p20 .b{left:12%;top:30%;width:34%;height:44%;background:repeating-linear-gradient(38deg,#221E19 0 1px,transparent 1px 4px);transform:rotate(-6deg)}
+.p20 .c{left:38%;top:52%;width:26%;height:26%;background:#6B6152;transform:rotate(9deg);opacity:.85}
+.p20 .d{left:16%;bottom:12%;width:15%;height:6%;background:#7E4A3C;transform:rotate(-3deg)}
+
+/* ---------- sheet ---------- */
+.scrim{position:fixed;inset:0;background:rgba(16,20,26,.55);opacity:0;pointer-events:none;transition:opacity .18s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:50%;bottom:0;transform:translate(-50%,102%);
+  width:min(680px,100%);max-height:90vh;overflow-y:auto;z-index:50;
+  background:var(--surface);border-radius:16px 16px 0 0;
+  transition:transform .22s cubic-bezier(.3,.8,.4,1);
+  padding:0 18px 34px;
+}
+.sheet.on{transform:translate(-50%,0)}
+.grab{position:sticky;top:0;background:var(--surface);padding:11px 0 13px;z-index:2}
+.grab::before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:#CDD2D8;margin:0 auto 12px}
+.sheet h3{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.sheet .uc2{font-size:13px;color:var(--muted);margin-top:3px}
+.close{position:absolute;right:14px;top:14px;border:0;background:#EFF1F3;width:30px;height:30px;border-radius:50%;font-size:17px;cursor:pointer;color:var(--ink);line-height:1}
+
+.note{
+  font-size:12.5px;background:#FFF6E8;border:1px solid #F0DCBB;border-radius:8px;
+  padding:10px 12px;margin:12px 0 4px;line-height:1.5
+}
+.blk{margin-top:18px}
+.blk .lb{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.blk .lb .num{margin:0}
+.blk .lb b{font-size:13.5px;font-weight:700}
+.blk .lb span{font-size:11.5px;color:var(--muted);display:block;font-weight:400}
+pre{
+  background:#F5F6F8;border:1px solid var(--line);border-radius:8px;
+  padding:11px 12px;font-size:11.5px;line-height:1.55;overflow-x:auto;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;
+  max-height:210px;overflow-y:auto;color:#22272E
+}
+pre.ko{font-family:inherit;font-size:12.5px;white-space:pre-wrap}
+.cp{
+  margin-top:8px;width:100%;border:0;border-radius:8px;background:var(--btn);color:#fff;
+  padding:11px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer
+}
+.cp.done{background:var(--ok)}
+.cp:focus-visible{outline:2.5px solid #6B7686;outline-offset:2px}
+
+footer{margin-top:34px;font-size:12.5px;color:var(--muted);line-height:1.6}
+footer b{color:var(--ink);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>동영상 스타일 고르기</h1>
+  <p class="sub">테마 20개. 누르면 붙여넣을 문장이 나옵니다. 복사해서 노트북 팝업창 두 칸에 넣으면 끝입니다.</p>
+</header>
+
+<section class="map">
+  <h2>팝업창에서 이렇게 설정합니다</h2>
+  <div class="chips">
+    <span class="chip">형식 <b>설명 동영상</b></span>
+    <span class="chip">언어 <b>한국어</b></span>
+    <span class="chip">시각적 스타일 <b>맞춤</b></span>
+    <span class="chip">소스 <b>5~6개</b></span>
+  </div>
+  <div class="field">
+    <span class="num">1</span>
+    <span class="t"><b>맞춤 시각적 스타일에 대한 설명</b><span>화면 생김새를 정하는 칸. 영어로 넣습니다.</span></span>
+  </div>
+  <div class="field">
+    <span class="num">2</span>
+    <span class="t"><b>AI 호스트가 어떤 부분에 집중해야 하나요?</b><span>말할 내용을 정하는 칸. 한국어로 넣습니다.</span></span>
+  </div>
+</section>
+
+<p class="gridhead">그룹 A · 정보 전달형 <span>글자와 도표로 설명하는 테마</span></p>
+<div class="grid" id="grid"></div>
+
+<p class="gridhead gh2">그룹 B · 이미지 중심형 <span>글자를 최소화하고 그림이 말하는 테마</span></p>
+<div class="grid" id="grid2"></div>
+
+<footer>
+  <b>참고</b> · 같은 문장을 넣어도 생성할 때마다 결과가 조금씩 다릅니다. 한두 화면만 어긋났다면 다시 생성해 보세요.<br>
+  <b>그룹 B를 쓸 때</b> · 화면에 글자가 거의 없으면 노트북이 빈자리를 목차나 카드 그리드로 채우려 합니다. ②번 칸의 "정보를 화면에 나열하지 말고 내레이션으로만 전달" 지시를 반드시 함께 넣으세요.<br><b>길이가 가장 큰 변수입니다.</b> 영상이 길수록 후반부에서 지시가 무너집니다. 8분짜리 한 편보다 3~4분짜리 두세 편으로 나눠 만들고 편집으로 잇는 편이 훨씬 안정적입니다.<br>소스가 많고 "1, 2, 3…" 열거식일수록 노트북 기본 카드 화면이 튀어나옵니다. 스타일을 확인할 때는 소스를 5~6개로 줄이세요.<br>우하단 <b>Gemini Notebook 워터마크</b>는 프롬프트로 지울 수 없습니다. 편집 단계에서 크롭하거나 덮으세요.<br>
+  생성 후 세 점 메뉴 → <b>View custom prompt</b>에서 실제 전달된 문장을 확인할 수 있습니다.
+</footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="grab">
+    <h3 id="shTitle"></h3>
+    <p class="uc2" id="shUse"></p>
+    <button class="close" id="shClose" aria-label="닫기">×</button>
+  </div>
+  <div id="shNote"></div>
+
+  <div class="blk">
+    <div class="lb"><span class="num">1</span><b>맞춤 시각적 스타일에 대한 설명<span>이 칸에 붙여넣기</span></b></div>
+    <pre id="shA"></pre>
+    <button class="cp" data-t="A">복사하기</button>
+  </div>
+
+  <div class="blk">
+    <div class="lb"><span class="num">2</span><b>AI 호스트가 어떤 부분에 집중해야 하나요?<span>대괄호 부분만 바꿔서 붙여넣기</span></b></div>
+    <pre class="ko" id="shB"></pre>
+    <button class="cp" data-t="B">복사하기</button>
+  </div>
+</div>
+
+<script>
+const NEVER = {
+ base:"Never use mint green, teal, or neon accent colors."
+};
+const T=[
+{
+ id:1,name:"Bento Grid Minimal",ko:"벤토 그리드 미니멀",use:"기업소개 · 사업제안 · 컨설팅",
+ pv:'p1',parts:['a','b','c','d'],
+ note:"이 테마는 노트북 기본 화면(라운드 카드)과 형태가 겹칩니다. 카드를 금지할 수 없어 카드 사양을 정밀하게 지정해 구분했습니다. 결과가 흔들리면 재생성해 보세요.",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: the entire video uses only these colors — #F7F6F3, #FFFFFF, #E5E3DE, #1A1A1A, #2563EB.
+Any other color must never appear anywhere, including pink, magenta,
+mint, teal, purple, or any pastel tint.
+
+ONLY THESE ELEMENTS may appear on screen: flat rounded modules, very large numerals, short lines of text, and thin flat charts.
+Nothing else. If an idea cannot be expressed with these, express it with
+type alone. Never reach for a generic icon, sticker, emoji, or clip-art
+object of any kind.
+
+ALLOWED EXCEPTION: rounded cards are required by this style, but only in
+this exact specification — 16px radius, fill #FFFFFF, a hairline 1px
+border in #E5E3DE, and absolutely no shadow.
+
+Bento grid minimal style on every single frame, including lists,
+definitions, and transitions. Warm off-white background (#F7F6F3). Ink
+text (#1A1A1A), single accent blue #2563EB used on one element per frame
+only. Generous whitespace, wide outer margins. Very large numerals paired
+with short copy. Two to six modules per frame in an asymmetric grid of
+varying module sizes, never a uniform matrix of equal tiles. One typeface
+family, two weights maximum.
+
+When listing items, place them as modules of deliberately different sizes
+in an asymmetric bento layout, never as equal tiles in a regular grid.
+When defining a term, give it one large full-width module with the term
+set very large and the definition small beneath it. Charts are flat, with
+no gridlines and no legends.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`항목을 번호로 나열하거나 목차 화면을 만들지 말고, 하나의 완결된 서사로
+이어서 설명해 주세요. 각 주제를 앞 내용과 자연스럽게 연결해 주세요.
+수치나 결론을 먼저 제시한 뒤 설명을 덧붙여 주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+필요한 내용은 흐르는 설명 속에 녹여서 전달해 주세요.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+},
+{
+ id:2,name:"Tech Dark Interface",ko:"테크 다크 인터페이스",use:"AI · SaaS · 클라우드 · 보안 · 머신비전",
+ pv:'p2',parts:['a','b','c','d','e'],
+ note:"다크 배경이 노트북 기본 화면(밝은 배경)을 자연스럽게 밀어내서, 10개 중 스타일 유지가 가장 안정적입니다.",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: the entire video uses only these colors — #0B1120, #0F172A, #1E293B, #F8FAFC, #94A3B8, #22D3EE, #3B82F6.
+Any other color must never appear anywhere, including pink, magenta,
+mint, teal, purple, or any pastel tint.
+
+ONLY THESE ELEMENTS may appear on screen: dark UI panels, thin rules, small monospace labels, a faint background grid, and flat line or bar charts.
+Nothing else. If an idea cannot be expressed with these, express it with
+type alone. Never reach for a generic icon, sticker, emoji, or clip-art
+object of any kind.
+ADDITIONALLY for this style, never use light or white backgrounds.
+
+Dark technical interface style on every single frame, including lists,
+definitions, and transitions. Deep navy-black background (#0B1120) with a
+faint 1px grid in #1E293B. White text (#F8FAFC), secondary text #94A3B8,
+accent cyan #22D3EE and blue #3B82F6 used sparingly for emphasis only. UI
+panels with thin #1E293B borders and sharp corners. Monospace or
+geometric sans typeface, tight tracking, restrained neon. Technical
+legibility takes priority over decoration.
+
+When listing items, render them as rows inside a dark dashboard panel
+with thin dividers and small monospace labels, never as a grid of light
+cards. When defining a term, set it as a large heading over the dark
+background with a thin accent rule beneath. Charts are flat line or bar
+graphs with a single highlighted series.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`항목을 번호로 나열하거나 목차 화면을 만들지 말고, 하나의 완결된 서사로
+이어서 설명해 주세요. 각 주제를 앞 내용과 자연스럽게 연결해 주세요.
+기술적 구조와 작동 원리를 중심으로, 수치와 사양은 정확하게 전달해 주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+필요한 내용은 흐르는 설명 속에 녹여서 전달해 주세요.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+},
+{
+ id:3,name:"Industrial Engineering",ko:"인더스트리얼 엔지니어링",use:"기계장비 · 스마트팩토리 · 로봇 · 부품 제안",
+ pv:'p3',parts:['a','b','c','d','e'],note:"",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: the entire video uses only these colors — #F0F0EE, #2C2C2C, #8A8F98, #FF6B1A.
+Any other color must never appear anywhere, including pink, magenta,
+mint, teal, purple, or any pastel tint.
+
+ONLY THESE ELEMENTS may appear on screen: equipment photography, CAD line drawings, blueprints, specification tables, thin measurement rules, and orange callout marks.
+Nothing else. If an idea cannot be expressed with these, express it with
+type alone. Never reach for a generic icon, sticker, emoji, or clip-art
+object of any kind.
+ADDITIONALLY for this style, never use pastel colors or playful cartoon
+illustration.
+
+Industrial engineering documentation style on every single frame,
+including lists, definitions, and transitions. Light concrete-gray
+background (#F0F0EE), charcoal text (#2C2C2C), steel gray secondary
+(#8A8F98). Single safety orange accent #FF6B1A used only for callouts and
+highlighted values. Real equipment photography, CAD line drawings,
+technical blueprints, process flow diagrams, specification tables.
+Precise alignment, thin measurement rules, small technical labels. Sharp
+90-degree corners throughout.
+
+When listing items, render them as rows of a technical specification
+table with thin rules and small labels, never as a grid of cards. When
+defining a term, place it as a callout on a blueprint-style line drawing.
+Charts are flat engineering graphs with clear axes and one highlighted
+value.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`항목을 번호로 나열하거나 목차 화면을 만들지 말고, 하나의 완결된 서사로
+이어서 설명해 주세요. 각 주제를 앞 내용과 자연스럽게 연결해 주세요.
+사양과 성능 수치, 공정 순서를 정확하게 전달하고, 검증된 근거를 우선해
+주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+필요한 내용은 흐르는 설명 속에 녹여서 전달해 주세요.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+},
+{
+ id:4,name:"Swiss Editorial",ko:"스위스 에디토리얼",use:"전략 · 컨설팅 · 브랜드 · CEO 보고",
+ pv:'p4',parts:['a','b','c','d','e'],note:"",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: the entire video uses only these colors — #FFFFFF, #111111, #E3000F.
+Any other color must never appear anywhere, including pink, magenta,
+mint, teal, purple, or any pastel tint.
+
+ONLY THESE ELEMENTS may appear on screen: type, thin rules, and flat black or red geometric bar forms.
+Nothing else. If an idea cannot be expressed with these, express it with
+type alone. Never reach for a generic icon, sticker, emoji, or clip-art
+object of any kind.
+ADDITIONALLY for this style, never use containers or boxes of any kind.
+
+Swiss international typographic style on every single frame, including
+lists, definitions, and transitions. Pure white background (#FFFFFF),
+black text (#111111), single accent red #E3000F on at most one element
+per frame. Strict 12-column grid with a hard left alignment edge held
+across every frame. Extreme scale contrast — very large bold sans-serif
+headline against very small body text. Tight tracking on headlines.
+Generous white space, elements on a shared baseline, maximum three
+elements per frame.
+
+When listing items, set them as a vertical typographic list aligned to
+the left grid edge with small numerals in the margin, never inside cards
+or boxes. When defining a term, set the term as a very large headline
+with the definition in small text directly beneath, no container. Charts
+are minimal black line or bar forms with no axis decoration and no
+legends.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`항목을 번호로 나열하거나 목차 화면을 만들지 말고, 하나의 완결된 서사로
+이어서 설명해 주세요. 각 주제를 앞 내용과 자연스럽게 연결해 주세요.
+결론을 먼저 제시하고 근거를 뒤에 붙이며, 간결하고 단정한 문장으로 말해
+주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+필요한 내용은 흐르는 설명 속에 녹여서 전달해 주세요.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+},
+{
+ id:5,name:"Bold Maximalism",ko:"볼드 맥시멀리즘",use:"강연 · 트렌드 발표 · 캠페인 · 피치",
+ pv:'p5',parts:['a','b'],note:"",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: the entire video uses only these colors — #111111, #FFFFFF, #FFEE00, #FF3B00.
+Any other color must never appear anywhere, including pink, magenta,
+mint, teal, purple, or any pastel tint.
+
+ONLY THESE ELEMENTS may appear on screen: one saturated color field, giant cropped type, and tightly cropped high-contrast photography.
+Nothing else. If an idea cannot be expressed with these, express it with
+type alone. Never reach for a generic icon, sticker, emoji, or clip-art
+object of any kind.
+ADDITIONALLY for this style, never place multiple small elements on one
+frame.
+
+ALLOWED EXCEPTION: large flat colored panels are the core of this style,
+but only as one saturated field dominating an entire frame — never as
+several panels dividing one frame into sections.
+
+Bold maximalist keynote style on every single frame, including lists,
+definitions, and transitions. Each frame is dominated by one saturated
+color field drawn from black (#111111), electric yellow (#FFEE00), and
+vivid orange-red (#FF3B00). Text is whichever of black or white gives
+maximum contrast against that field. One message per frame in enormous
+heavy sans-serif type, often cropped or bleeding off the frame edge.
+Aggressive scale contrast, tight tracking, no small supporting text.
+Photography cropped extremely close and high contrast.
+
+When listing items, give each item its own full frame with a different
+color field, never a grid on one frame. When defining a term, fill the
+frame with the term at maximum size and place the definition as one short
+line. Charts are single oversized bars or numerals with no axes and no
+legends.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`항목을 번호로 나열하거나 목차 화면을 만들지 말고, 하나의 완결된 서사로
+이어서 설명해 주세요. 각 주제를 앞 내용과 자연스럽게 연결해 주세요.
+한 번에 하나의 메시지만 전달하고, 짧고 강한 문장으로 끊어서 말해 주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+필요한 내용은 흐르는 설명 속에 녹여서 전달해 주세요.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+},
+{
+ id:6,name:"Glassmorphism Future",ko:"글래스모피즘 퓨처",use:"AI · XR · 신제품 · 미래기술 발표",
+ pv:'p6',parts:['a','b','c'],
+ note:"이 테마만 그라디언트와 블러를 허용합니다. 다른 테마의 금지 문장을 그대로 옮겨 쓰면 테마가 무너집니다.",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: the entire video uses only these colors — #0F172A, #1E1B4B, #F8FAFC, #67E8F9, #A78BFA.
+Any other color must never appear anywhere, including pink, magenta,
+mint, teal, purple, or any pastel tint.
+
+ONLY THESE ELEMENTS may appear on screen: translucent frosted glass panels, thin luminous lines, and soft ambient light.
+Nothing else. If an idea cannot be expressed with these, express it with
+type alone. Never reach for a generic icon, sticker, emoji, or clip-art
+object of any kind.
+ADDITIONALLY for this style, never use light or white flat backgrounds,
+opaque cards, or hard-edged shadows.
+
+ALLOWED EXCEPTION: this style requires gradients and rounded panels.
+Gradients appear only as the deep atmospheric background, never as a fill
+on a card. Rounded panels are always translucent frosted glass with
+visible background blur, never opaque.
+
+Glassmorphism style on every single frame, including lists, definitions,
+and transitions. Background gradient flowing from #0F172A to #1E1B4B with
+soft ambient light. Content sits on translucent frosted glass panels with
+1px semi-transparent white borders and gentle rounded corners. White text
+(#F8FAFC), accent cyan #67E8F9 and violet #A78BFA. Layered depth with
+panels at different distances. Glow stays subtle and never sits behind
+body text; legibility comes first. Light geometric sans typeface.
+
+When listing items, stack them as glass panels layered at slightly
+different depths and offsets, never as a flat grid of equal tiles. When
+defining a term, float it on one large central glass panel. Charts are
+thin luminous lines on glass with minimal axes.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`항목을 번호로 나열하거나 목차 화면을 만들지 말고, 하나의 완결된 서사로
+이어서 설명해 주세요. 각 주제를 앞 내용과 자연스럽게 연결해 주세요.
+새로운 기술이 무엇을 가능하게 하는지를 중심으로, 미래 지향적인 톤으로
+설명해 주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+필요한 내용은 흐르는 설명 속에 녹여서 전달해 주세요.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+},
+{
+ id:7,name:"Cinematic Storytelling",ko:"시네마틱 스토리텔링",use:"여행 · 관광 · 호텔 · 브랜드 스토리",
+ pv:'p7',parts:['d','a','b','c'],
+ note:"팝업창의 '형식' 항목에 있는 Cinematic과는 다릅니다. 형식은 반드시 '설명 동영상'으로 두세요. Cinematic 형식을 고르면 맞춤 스타일 자체가 적용되지 않습니다.",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: this style carries no graphic color fills at all. Color
+comes only from the photography itself. Never introduce a flat colored
+shape, panel, or background in any hue.
+
+ONLY THESE ELEMENTS may appear on screen: photographs and one short line of white type.
+Nothing else. If an idea cannot be expressed with these, express it with
+type alone. Never reach for a generic icon, sticker, emoji, or clip-art
+object of any kind.
+ADDITIONALLY for this style, never use containers of any kind, never use
+graphic gradient fills, and never fill a frame with text.
+
+Cinematic photographic style on every single frame, including lists,
+definitions, and transitions. Every frame is a single full-bleed
+photograph covering the entire canvas, shot with shallow depth of field
+and warm cinematic color grading, with consistent lighting and tone
+across all frames. Light falloff within the photograph is natural, not a
+graphic gradient overlay. Text is minimal — one short line of white type
+placed in the negative space of the image, following its natural eye
+flow. Occasional letterbox framing. Slow, deliberate pacing between
+frames like scene cuts.
+
+When listing items, give each item its own full-bleed photographic frame
+with one line of text, never a grid on a single frame. When defining a
+term, set it as a single line over the photograph with no container.
+Avoid charts entirely; express quantity through imagery and one large
+numeral.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`항목을 번호로 나열하거나 목차 화면을 만들지 말고, 하나의 완결된 서사로
+이어서 설명해 주세요. 각 주제를 앞 내용과 자연스럽게 연결해 주세요.
+장면을 묘사하듯 감각적인 표현을 사용하고, 문장은 짧게 유지해 주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+필요한 내용은 흐르는 설명 속에 녹여서 전달해 주세요.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+},
+{
+ id:8,name:"Data Storytelling",ko:"데이터 스토리텔링",use:"경영보고 · IR · 시장분석 · 성과보고",
+ pv:'p8',parts:['a','b','c','d','e','f'],note:"",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: the entire video uses only these colors — #FFFFFF, #16202C, #D4351C, #C9CDD2.
+Any other color must never appear anywhere, including pink, magenta,
+mint, teal, purple, or any pastel tint.
+
+ONLY THESE ELEMENTS may appear on screen: one hero numeral, one stripped-down flat chart, short text, and thin rules.
+Nothing else. If an idea cannot be expressed with these, express it with
+type alone. Never reach for a generic icon, sticker, emoji, or clip-art
+object of any kind.
+ADDITIONALLY for this style, never place more than one chart on a frame.
+
+Analytical data-story style on every single frame, including lists,
+definitions, and transitions. Clean white background (#FFFFFF), deep
+slate text (#16202C), single accent red #D4351C used only to highlight
+the one number or data series that matters. Each frame leads with a hero
+number or a conclusion sentence set very large, with a supporting chart
+beneath it as evidence. Charts are stripped down — no gridlines, no
+legends, no axis decoration, the highlighted series in accent color and
+everything else in light gray (#C9CDD2). Restrained sans-serif, wide
+margins.
+
+When listing items, present them one per frame as a hero number with a
+one-line conclusion, never as a grid of cards. When defining a term, set
+it large with the definition small beneath, no container. Never use pie
+charts with many slices or decorative data effects.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`항목을 번호로 나열하거나 목차 화면을 만들지 말고, 하나의 완결된 서사로
+이어서 설명해 주세요. 각 주제를 앞 내용과 자연스럽게 연결해 주세요.
+각 구간마다 결론을 먼저 말하고 숫자로 뒷받침하며, 한 번에 하나의
+인사이트만 다뤄 주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+필요한 내용은 흐르는 설명 속에 녹여서 전달해 주세요.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+},
+{
+ id:9,name:"Neo-Brutalism",ko:"네오 브루탈리즘",use:"스타트업 · 교육 · 크리에이터 · 젊은 브랜드",
+ pv:'p9',parts:['a','b','c'],
+ note:"노트북 기본 화면과 가장 많이 겹치는 테마입니다. 각진 모서리, 굵은 검정 선, 블러 없는 하드 그림자, 원색 네 가지로 구분했습니다. 재생성이 필요할 수 있습니다.",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: the entire video uses only these colors — #FFFDF5, #000000, #FF4D00, #FFD400, #2D6BFF.
+Any other color must never appear anywhere, including pink, magenta,
+mint, teal, purple, or any pastel tint.
+
+ONLY THESE ELEMENTS may appear on screen: sharp-cornered blocks with 4px black borders and hard offset shadows, heavy condensed type, and chunky flat bars.
+Nothing else. If an idea cannot be expressed with these, express it with
+type alone. Never reach for a generic icon, sticker, emoji, or clip-art
+object of any kind.
+ADDITIONALLY for this style, never use rounded corners of any radius,
+thin outlines, soft or blurred shadows, pastel or muted colors, or a neat
+aligned grid of equal tiles.
+
+ALLOWED EXCEPTION: this style requires black outlines, offset shadows,
+and flat color panels, but only in this exact specification — borders are
+4px solid pure black (#000000), corners are perfectly sharp at 90
+degrees, and the offset shadow is solid black displaced down-right with
+zero blur. This is the opposite of the platform default's thin outlines,
+rounded corners, and soft shadows.
+
+Neo-brutalist style on every single frame, including lists, definitions,
+and transitions. Bright cream background (#FFFDF5). Color fills drawn
+from vivid orange (#FF4D00), yellow (#FFD400), and blue (#2D6BFF). Heavy
+condensed sans-serif type, oversized headlines, black text. Blocks are
+deliberately rotated a few degrees and overlap each other — intentionally
+rough and energetic rather than tidy.
+
+When listing items, scatter them as overlapping rotated blocks at varying
+sizes, never as an aligned grid of equal tiles. When defining a term,
+place it in one oversized black-bordered block filling most of the frame.
+Charts are chunky flat bars with thick black outlines and no gridlines.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`항목을 번호로 나열하거나 목차 화면을 만들지 말고, 하나의 완결된 서사로
+이어서 설명해 주세요. 각 주제를 앞 내용과 자연스럽게 연결해 주세요.
+직설적이고 에너지 있는 톤으로, 군더더기 없이 핵심만 말해 주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+필요한 내용은 흐르는 설명 속에 녹여서 전달해 주세요.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+},
+{
+ id:10,name:"Human Editorial / Zine",ko:"휴먼 에디토리얼 진",use:"문화 · 콘텐츠 · 개인 브랜딩 · 에디토리얼",
+ pv:'p10',parts:['a','b','c','d','e'],note:"",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: the entire video uses only these colors — #F2EDE4, #1C1A17, #C2542F, #CFC6B8.
+Any other color must never appear anywhere, including pink, magenta,
+mint, teal, purple, or any pastel tint.
+
+ONLY THESE ELEMENTS may appear on screen: torn paper fragments, tape strips, paper clips, halftone black-and-white photo cutouts, handwritten pen annotations, and hand-drawn arrows.
+Nothing else. If an idea cannot be expressed with these, express it with
+type alone. Never reach for a generic icon, sticker, emoji, or clip-art
+object of any kind.
+
+Analog editorial zine collage style on every single frame, including
+lists, definitions, and transitions. Textured off-white paper background
+(#F2EDE4) with visible grain and print imperfection. Ink black text
+(#1C1A17), single warm accent #C2542F used sparingly. Cut-and-paste photo
+collage with torn paper edges and slight rotation, handwritten margin
+annotations, printed-magazine feel. Deliberate imperfection rather than
+smooth finish. One large bold headline, small readable body text, two
+typeface families maximum.
+
+When listing items, render them as torn paper strips or taped index cards
+scattered asymmetrically on the page, never as an aligned card grid. When
+defining a term, place it as a headline on a torn paper fragment over the
+paper background, never inside a colored box. Charts are flat and drawn
+by hand.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`항목을 번호로 나열하거나 목차 화면을 만들지 말고, 하나의 완결된 서사로
+이어서 설명해 주세요. 각 주제를 앞 내용과 자연스럽게 연결해 주세요.
+인물과 맥락을 이야기하듯 풀어서 설명해 주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+필요한 내용은 흐르는 설명 속에 녹여서 전달해 주세요.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+}
+,
+{
+ id:11,name:"Light & Shadow",ko:"빛과 그림자",use:"브랜드 스토리 · 공간 · 리더십 메시지",
+ pv:'p11',parts:['a','b','c','d'],
+ note:"",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: warm neutrals only — #EFE7DC, #D9CBB8, #8A7864, #2A241D.
+Any other color must never appear anywhere, including mint, teal, pink,
+purple, or any saturated hue.
+
+ONLY THESE ELEMENTS may appear on screen: a plain wall or floor surface,
+a hard-edged cast shadow, one physical object, and at most four words of
+type. Nothing else. Never reach for an icon, sticker, emoji, or clip-art
+object of any kind.
+
+ADDITIONALLY for this style, never use containers, boxes, panels, or
+outlines of any kind, and never place more than one object in a frame.
+
+Light and shadow photographic style on every single frame, including
+lists, definitions, and transitions. Every frame is a photograph of a
+plain warm neutral surface under one strong directional light. Hard-edged
+shadows from window frames, blinds, leaves, or a single object fall
+across the surface and become the composition. Deep shadow, bright
+highlight, very little in between. Stillness and quiet. Type is small,
+placed inside a shadow area, four words maximum.
+
+When listing items, give each item its own frame with a different shadow
+pattern, never a grid on one frame. When defining a term, set it as two
+or three words in a shadow area with no container. Avoid charts entirely.
+All detail lives in the narration, not on screen.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`빛과 그늘, 정적인 분위기에 맞춰 낮고 차분한 속도로 말해 주세요.
+문장 사이에 여백을 두듯 짧게 끊어 주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+
+이 영상은 화면에 글자를 거의 넣지 않습니다. 정보를 화면에 나열하려 하지
+말고 내레이션만으로 전달해 주세요. 화면은 분위기를 맡습니다.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+},
+{
+ id:12,name:"Ink Wash & Void",ko:"수묵 여백",use:"철학적 주제 · 리더십 · 전통 브랜드",
+ pv:'p12',parts:['a','b','c','d'],
+ note:"",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: the entire video uses only these colors — #F4F1EA, #1A1A1A,
+#6E6A63, #B3352B. The red appears only once per video, as a small seal.
+Any other color must never appear anywhere.
+
+ONLY THESE ELEMENTS may appear on screen: ink brush strokes on paper, a
+single small red seal mark, and a few characters of type. Nothing else.
+Never reach for an icon, sticker, emoji, or clip-art object of any kind.
+
+ADDITIONALLY for this style, never use containers, boxes, panels,
+outlines, or photography of any kind.
+
+East Asian ink wash style on every single frame, including lists,
+definitions, and transitions. Rice-paper background (#F4F1EA) with subtle
+fiber texture. Subject rendered in a few decisive black brush strokes
+with visible tonal gradation from wet to dry brush. At least seventy
+percent of every frame is empty space, and the emptiness is the
+composition. Type is small vertical or horizontal, two to four
+characters, placed at one edge.
+
+When listing items, give each item its own frame with a single stroke,
+never a grid on one frame. When defining a term, set two or three
+characters beside a single stroke with no container. Avoid charts
+entirely. All detail lives in the narration, not on screen.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`느리고 절제된 호흡으로, 한 문장씩 여운을 두고 말해 주세요.
+비유와 함축을 활용하고 설명은 짧게 유지해 주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+
+이 영상은 화면에 글자를 거의 넣지 않습니다. 정보를 화면에 나열하려 하지
+말고 내레이션만으로 전달해 주세요. 화면은 분위기를 맡습니다.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+},
+{
+ id:13,name:"Documentary Monochrome",ko:"흑백 다큐멘터리",use:"사회적 주제 · 인터뷰 · 사람 이야기",
+ pv:'p13',parts:['a','b','c','d'],
+ note:"",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: black and white only. No color of any kind appears
+anywhere in the video — no accent, no tint, no colorized element.
+
+ONLY THESE ELEMENTS may appear on screen: a full-bleed black-and-white
+photograph and one small caption line. Nothing else. Never reach for an
+icon, sticker, emoji, or clip-art object of any kind.
+
+ADDITIONALLY for this style, never use containers, boxes, panels, or
+outlines of any kind, and never fill a frame with text.
+
+Documentary monochrome photography style on every single frame,
+including lists, definitions, and transitions. Every frame is a single
+full-bleed high-contrast black-and-white photograph — hands, faces,
+gestures, streets, working environments. Deep blacks, bright whites,
+visible film grain. Candid and unposed rather than staged or corporate.
+One small caption line in the lower margin, six words maximum.
+
+When listing items, give each item its own photographic frame with one
+caption, never a grid on one frame. When defining a term, set it as the
+caption beneath a photograph with no container. Avoid charts entirely.
+All detail lives in the narration, not on screen.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`한 사람의 시선에서 관찰하듯 담담하게 서술해 주세요.
+감정을 설명하지 말고 장면으로 전달해 주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+
+이 영상은 화면에 글자를 거의 넣지 않습니다. 정보를 화면에 나열하려 하지
+말고 내레이션만으로 전달해 주세요. 화면은 분위기를 맡습니다.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+},
+{
+ id:14,name:"Watercolor Bloom",ko:"수채 번짐",use:"웰니스 · 교육 · 감성 브랜드",
+ pv:'p14',parts:['a','b','c','d'],
+ note:"파스텔 색을 쓰는 유일한 테마입니다. 다른 테마의 팔레트 문장을 그대로 옮기면 테마가 무너집니다.",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: the entire video uses only these colors — #FBF8F3,
+#C9D8E4, #E8C9C2, #D6DFC8, #3A3733. Mint green, teal, and any neon or
+fluorescent color must never appear. No other hue is permitted.
+
+ONLY THESE ELEMENTS may appear on screen: wet-on-wet watercolor washes,
+soft bleeding edges, visible paper grain, and one or two words of type.
+Nothing else. Never reach for an icon, sticker, emoji, or clip-art object
+of any kind.
+
+ADDITIONALLY for this style, never use hard edges, vector shapes,
+containers, boxes, panels, or outlines of any kind.
+
+ALLOWED EXCEPTION: soft color transitions are inherent to watercolor and
+are permitted, but only as pigment bleeding into wet paper with irregular
+organic edges — never as a smooth digital gradient fill.
+
+Watercolor bloom style on every single frame, including lists,
+definitions, and transitions. Cold-press paper background (#FBF8F3) with
+visible tooth. Subjects are suggested rather than drawn, formed by
+pigment blooming and settling into the paper with granulation and soft
+feathered edges. Colors stay pale and translucent, layers show through
+one another. Type is small and quiet, one or two words per frame.
+
+When listing items, give each item its own frame with a different wash,
+never a grid on one frame. When defining a term, place one or two words
+beside a wash with no container. Avoid charts entirely. All detail lives
+in the narration, not on screen.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`부드럽고 따뜻한 톤으로, 듣는 사람을 안심시키듯 천천히 말해 주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+
+이 영상은 화면에 글자를 거의 넣지 않습니다. 정보를 화면에 나열하려 하지
+말고 내레이션만으로 전달해 주세요. 화면은 분위기를 맡습니다.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+},
+{
+ id:15,name:"Analog Film Grain",ko:"아날로그 필름 그레인",use:"회고 · 브랜드 히스토리 · 캠페인",
+ pv:'p15',parts:['a','b','c','d'],
+ note:"",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: faded analog film tones only — #E8DCC6, #C8A97E, #7A6A55,
+#3B322A, with occasional pale amber light leak. Any other color must
+never appear anywhere, including mint, teal, pink, purple, or any
+saturated digital hue.
+
+ONLY THESE ELEMENTS may appear on screen: a full-bleed grainy
+photograph, a light leak, a frame border artifact, and a small corner
+date stamp. Nothing else. Never reach for an icon, sticker, emoji, or
+clip-art object of any kind.
+
+ADDITIONALLY for this style, never use containers, boxes, panels, or
+outlines of any kind, and never use clean sharp digital imagery.
+
+Analog 35mm film style on every single frame, including lists,
+definitions, and transitions. Every frame is a full-bleed photograph with
+heavy visible grain, slightly soft focus, faded contrast, warm color
+shift, and vignetting. Occasional light leaks and edge fogging. Framing
+is casual and imperfect, as if shot handheld. A small orange date stamp
+sits in one corner. Type is minimal, three words maximum.
+
+When listing items, give each item its own photographic frame, never a
+grid on one frame. When defining a term, set three words over the
+photograph with no container. Avoid charts entirely. All detail lives in
+the narration, not on screen.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`지난 시간을 돌아보듯 회상하는 어조로 말해 주세요.
+사실 나열보다 장면과 기억을 중심으로 풀어 주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+
+이 영상은 화면에 글자를 거의 넣지 않습니다. 정보를 화면에 나열하려 하지
+말고 내레이션만으로 전달해 주세요. 화면은 분위기를 맡습니다.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+},
+{
+ id:16,name:"Backlit Silhouette",ko:"실루엣 역광",use:"도전 · 여정 · 전환점 · 비전 선포",
+ pv:'p16',parts:['a','b','c','d'],
+ note:"",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: sky gradient tones and pure black only — #F2B872, #E07A4E,
+#8E5A6B, #2C2F4A, #000000. Any other color must never appear anywhere,
+including mint, teal, pink, purple, or any digital hue.
+
+ONLY THESE ELEMENTS may appear on screen: a backlit sky, a solid black
+silhouette, and at most three words of type. Nothing else. Never reach
+for an icon, sticker, emoji, or clip-art object of any kind.
+
+ADDITIONALLY for this style, never use containers, boxes, panels, or
+outlines of any kind, and never show facial features or surface detail
+within a silhouette.
+
+ALLOWED EXCEPTION: a sky gradient is required by this style, but only as
+the natural light falloff of a photographed sky — never as a graphic
+gradient fill on a shape or panel.
+
+Backlit silhouette photography style on every single frame, including
+lists, definitions, and transitions. Every frame is shot directly into
+low sun. Subjects — a figure, a tree, a ridgeline, a doorway — read as
+completely solid black shapes with no interior detail, set against a
+luminous sky. Strong horizon line, generous empty sky. Type is small and
+placed in the sky area, three words maximum.
+
+When listing items, give each item its own frame with a different
+silhouette, never a grid on one frame. When defining a term, set two or
+three words in the sky with no container. Avoid charts entirely. All
+detail lives in the narration, not on screen.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`앞을 향해 나아가는 어조로, 문장을 짧고 단단하게 끊어 주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+
+이 영상은 화면에 글자를 거의 넣지 않습니다. 정보를 화면에 나열하려 하지
+말고 내레이션만으로 전달해 주세요. 화면은 분위기를 맡습니다.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+},
+{
+ id:17,name:"Risograph Duotone",ko:"리소그래프 2색",use:"문화행사 · 독립출판 · 청년 브랜드",
+ pv:'p17',parts:['a','b','c','d'],
+ note:"형광 잉크를 쓰는 유일한 테마입니다. 다른 테마의 네온 금지 문장을 그대로 옮기면 테마가 무너집니다.",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: exactly two ink colors on paper — fluorescent pink
+#FF4A7D and blue #1E3FBF, printed on #F3EFE2 stock, with a darker
+overlap where the two inks cross. Mint green and teal must never appear.
+No third ink and no other hue is permitted.
+
+ONLY THESE ELEMENTS may appear on screen: two misregistered ink layers,
+visible halftone dot texture, rough hand-drawn shapes, and short heavy
+type. Nothing else. Never reach for an icon, sticker, emoji, or clip-art
+object of any kind.
+
+ADDITIONALLY for this style, never use smooth flat digital fills,
+photographic realism, containers, boxes, or outlines of any kind.
+
+ALLOWED EXCEPTION: this style requires saturated fluorescent ink, which
+is the medium itself rather than a neon accent color. It appears only as
+printed ink with visible halftone texture and misregistration, never as a
+glowing digital highlight.
+
+Risograph duotone print style on every single frame, including lists,
+definitions, and transitions. Two ink layers are printed slightly out of
+register so edges double and shift by a few millimetres. Coarse halftone
+dots are clearly visible, coverage is uneven, ink sits unevenly on rough
+paper. Shapes are drawn by hand and imperfect. Type is heavy, condensed,
+and short — four words maximum.
+
+When listing items, scatter them as overlapping printed shapes at
+different sizes, never as an aligned grid. When defining a term, print it
+large across the frame with no container. Charts are chunky halftone
+bars. All detail lives in the narration, not on screen.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`경쾌하고 리듬감 있는 어조로, 짧게 끊어서 말해 주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+
+이 영상은 화면에 글자를 거의 넣지 않습니다. 정보를 화면에 나열하려 하지
+말고 내레이션만으로 전달해 주세요. 화면은 분위기를 맡습니다.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+},
+{
+ id:18,name:"Single-Line Drawing",ko:"미니멀 라인 드로잉",use:"개념 설명 · 헬스케어 · 서비스 소개",
+ pv:'p18',parts:['a','b','c'],
+ note:"",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: the entire video uses only these colors — #FFFFFF,
+#1B1B1B, and a single accent #E0603A used on at most one frame in five.
+Any other color must never appear anywhere.
+
+ONLY THESE ELEMENTS may appear on screen: one continuous drawn line and
+one or two words of type. Nothing else. Never reach for an icon,
+sticker, emoji, or clip-art object of any kind.
+
+ADDITIONALLY for this style, never use fills, shading, textures,
+photography, containers, boxes, or panels of any kind.
+
+Single continuous line drawing style on every single frame, including
+lists, definitions, and transitions. Pure white background. Each frame
+contains one subject drawn with a single unbroken line of even weight
+that never lifts and never crosses itself more than necessary. The line
+is calm and confident, the form simplified almost to abstraction.
+Generous empty space around the drawing. Type is small, one or two words.
+
+When listing items, give each item its own frame with its own line
+drawing, never a grid on one frame. When defining a term, place one or
+two words beside the drawing with no container. Charts are drawn with the
+same single line. All detail lives in the narration, not on screen.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`군더더기 없이 명료하게, 한 번에 하나의 개념만 설명해 주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+
+이 영상은 화면에 글자를 거의 넣지 않습니다. 정보를 화면에 나열하려 하지
+말고 내레이션만으로 전달해 주세요. 화면은 분위기를 맡습니다.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+},
+{
+ id:19,name:"Macro Texture",ko:"마크로 질감",use:"제품 · 소재 · 장인정신 · 식음료",
+ pv:'p19',parts:['a','b','c'],
+ note:"",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: only the natural colors of the photographed material
+appear — earth, fibre, metal, liquid, and skin tones. Mint green, teal,
+neon, and any added graphic color must never appear anywhere.
+
+ONLY THESE ELEMENTS may appear on screen: an extreme close-up photograph
+of a material surface and at most two words of type. Nothing else. Never
+reach for an icon, sticker, emoji, or clip-art object of any kind.
+
+ADDITIONALLY for this style, never show a whole object, a person, a
+room, containers, boxes, panels, or outlines of any kind.
+
+Macro texture photography style on every single frame, including lists,
+definitions, and transitions. Every frame is an extreme close-up filling
+the entire canvas — woven fabric, wood grain, brushed metal, water
+droplets, coffee crema, stone, paper fibre. Razor-thin depth of field
+with most of the frame falling into soft blur. Raking side light reveals
+relief and surface detail. Tactile and quiet. Type is very small, two
+words maximum.
+
+When listing items, give each item its own macro frame of a different
+material, never a grid on one frame. When defining a term, set two words
+over the texture with no container. Avoid charts entirely. All detail
+lives in the narration, not on screen.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`소재와 감촉을 묘사하듯 구체적이고 감각적인 표현으로 말해 주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+
+이 영상은 화면에 글자를 거의 넣지 않습니다. 정보를 화면에 나열하려 하지
+말고 내레이션만으로 전달해 주세요. 화면은 분위기를 맡습니다.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+},
+{
+ id:20,name:"Surreal Montage",ko:"초현실 콜라주 몽타주",use:"아이디어 · 상상 · 크리에이티브 피치",
+ pv:'p20',parts:['a','b','c','d'],
+ note:"10번 휴먼 에디토리얼 진과 혼동하지 마세요. 진은 종이 편집물이고, 이쪽은 도판을 오려 붙인 비현실적 몽타주입니다.",
+ a:`NEVER USE — these are the platform's default look and must not appear in
+any color, at any size, on any frame:
+
+Colors — mint green; teal; any neon accent color.
+
+Frames — a table-of-contents or agenda frame; a grid of large numbered
+cards; a full-width title bar across the top of a frame; a single flat
+panel filling the frame with a thin rule across the top and a small icon
+in the corner; a two-column before-and-after comparison card; a
+horizontal timeline strip with dated nodes; a frame whose only content is
+a list of items.
+
+Shapes and effects — rounded rectangle cards; large flat colored panels;
+black outlines; offset drop shadows; heavy shadows; gradients.
+
+Objects — glossy AI-rendered 3D objects with artificial smoothness; 3D
+charts; clip-art icons such as magnifying glasses, lightbulbs,
+checkmarks, or crossed-out symbols; confetti of small sticker icons or
+emoji scattered around the frame edges; a yellow highlighter marker
+stroke behind text; realistic stock photographs of people.
+
+Recoloring or restyling any of the above is still a violation. The layout
+and the object are what must not appear, not merely their default color.
+
+PALETTE LOCK: aged monochrome plate tones only — #E4DCCB, #B9AC94,
+#6B6152, #221E19, with a single muted accent #7E4A3C used sparingly.
+Any other color must never appear anywhere, including mint, teal, pink,
+purple, or any bright hue.
+
+ONLY THESE ELEMENTS may appear on screen: cut-out fragments of antique
+copperplate engravings and vintage photographic plates, cut edges, and at
+most three words of type. Nothing else. Never reach for a modern icon,
+sticker, emoji, or clip-art object of any kind.
+
+ADDITIONALLY for this style, never use modern photography, flat vector
+shapes, containers, boxes, panels, or outlines of any kind.
+
+Surreal engraving montage style on every single frame, including lists,
+definitions, and transitions. Aged paper ground. Subjects are assembled
+from cut-out antique engraving fragments — hands, birds, architecture,
+astronomical diagrams, botanical plates — combined at impossible scales
+and in impossible relationships. A doorway in the sky, a mountain held in
+a palm. Dreamlike and quietly strange rather than comic. Cut edges are
+visible. Type is small, three words maximum.
+
+When listing items, give each item its own montage frame, never a grid
+on one frame. When defining a term, set three words within the montage
+with no container. Avoid charts entirely. All detail lives in the
+narration, not on screen.
+
+FINAL CHECK, apply to the last frame as strictly as the first: every
+frame uses only the locked palette and only the elements listed above.
+If a layout is not described above, do not fall back on a generic
+presentation template — build it from the elements listed above.`,
+ b:`상상을 자극하는 어조로, 질문을 던지듯 말해 주세요.
+설명보다 이미지를 떠올리게 하는 표현을 써 주세요.
+
+다음 말하기 방식은 피해 주세요. 화면 템플릿을 불러옵니다.
+· "○○는 △△입니다" 식의 용어 정의
+· 기존 방식과 새로운 방식을 나란히 놓는 대비
+· 날짜나 단계를 순서대로 짚는 일정 안내
+· 각 구간을 소제목으로 여는 방식
+
+이 영상은 화면에 글자를 거의 넣지 않습니다. 정보를 화면에 나열하려 하지
+말고 내레이션만으로 전달해 주세요. 화면은 분위기를 맡습니다.
+
+[이 영상에서 다룰 주제나 강조할 소스]`
+}
+];
+
+/* build grid */
+const grid=document.getElementById('grid'), grid2=document.getElementById('grid2');
+T.forEach((t,i)=>{
+  const b=document.createElement('button');
+  b.className='card'; b.type='button';
+  b.innerHTML=`<div class="pv ${t.pv}">${t.parts.map(p=>`<i class="${p}"></i>`).join('')}</div>
+    <div class="meta"><div class="nm">${t.ko}</div><div class="uc">${t.use}</div></div>`;
+  b.addEventListener('click',()=>open_(i));
+  (i<10?grid:grid2).appendChild(b);
+});
+
+/* sheet */
+const sheet=document.getElementById('sheet'),scrim=document.getElementById('scrim');
+let cur=0, lastFocus=null;
+function open_(i){
+  cur=i; const t=T[i]; lastFocus=document.activeElement;
+  document.getElementById('shTitle').textContent=t.ko;
+  document.getElementById('shUse').textContent=`${t.name} · ${t.use}`;
+  document.getElementById('shNote').innerHTML=t.note?`<div class="note">${t.note}</div>`:'';
+  document.getElementById('shA').textContent=t.a;
+  document.getElementById('shB').textContent=t.b;
+  document.querySelectorAll('.cp').forEach(resetBtn);
+  sheet.classList.add('on'); scrim.classList.add('on');
+  sheet.scrollTop=0; document.body.style.overflow='hidden';
+  document.getElementById('shClose').focus();
+}
+function close_(){
+  sheet.classList.remove('on'); scrim.classList.remove('on');
+  document.body.style.overflow='';
+  if(lastFocus) lastFocus.focus();
+}
+scrim.addEventListener('click',close_);
+document.getElementById('shClose').addEventListener('click',close_);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))close_()});
+
+function resetBtn(b){b.textContent='복사하기';b.classList.remove('done')}
+document.querySelectorAll('.cp').forEach(btn=>{
+  btn.addEventListener('click',async()=>{
+    const txt = btn.dataset.t==='A' ? T[cur].a : T[cur].b;
+    let ok=true;
+    try{ await navigator.clipboard.writeText(txt); }
+    catch(e){
+      const ta=document.createElement('textarea');
+      ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(_){ ok=false; }
+      document.body.removeChild(ta);
+    }
+    if(ok){ btn.textContent='복사됨 — 붙여넣으세요'; btn.classList.add('done');
+      setTimeout(()=>resetBtn(btn),2200);
+    } else { btn.textContent='복사 실패 — 길게 눌러 직접 선택하세요'; }
+  });
+});
+</script>
+</body>
+</html>
